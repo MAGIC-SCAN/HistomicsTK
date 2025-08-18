@@ -5,8 +5,6 @@ import tempfile
 
 import pandas as pd
 import pytest
-import sqlalchemy as db
-from sqlalchemy import text
 
 from histomicstk.annotations_and_masks.annotation_database_parser import (
     dump_annotations_locally, parse_annotations_to_local_tables)
@@ -67,6 +65,9 @@ class TestDatabaseParser:
 
     def test_dump_annotations_locally_1(self):
         """Test dump annotations locally."""
+        import sqlalchemy as db
+        from sqlalchemy import text
+
         savepath = tempfile.mkdtemp()
 
         # recursively save annotations -- JSONs + sqlite for folders/items
@@ -88,16 +89,19 @@ class TestDatabaseParser:
         dbcon = sql_engine.connect()
 
         result = pd.read_sql_query(text("""SELECT count(*) FROM 'folders';"""), dbcon)
-        assert int(result.loc[0, :]) == 2
+        assert int(result.iloc[0, 0]) == 2
 
         result = pd.read_sql_query(text("""SELECT count(*) FROM 'items';"""), dbcon)
-        assert int(result.loc[0, :]) == 4
+        assert int(result.iloc[0, 0]) == 4
 
         # cleanup
         shutil.rmtree(savepath)
 
     def test_dump_annotations_locally_2(self):
         """Test dump annotations locally."""
+        import sqlalchemy as db
+        from sqlalchemy import text
+
         savepath = tempfile.mkdtemp()
 
         # recursively save annotations -- parse to csv + sqlite

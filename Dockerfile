@@ -4,7 +4,7 @@
 #
 # All plugins of HistomicsTK should derive from this docker image
 
-FROM python:3.12-slim
+FROM python:3.13-slim
 LABEL maintainer="Kitware, Inc. <kitware@kitware.com>"
 
 RUN apt-get update && \
@@ -30,8 +30,8 @@ RUN apt-get update && \
 # Make a specific version of python the default and install pip
 # RUN rm -f /usr/bin/python && \
 #     rm -f /usr/bin/python3 && \
-#     ln `which python3.8` /usr/bin/python && \
-#     ln `which python3.8` /usr/bin/python3 && \
+#     ln `which python3.12` /usr/bin/python && \
+#     ln `which python3.12` /usr/bin/python3 && \
 #     curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py && \
 #     python get-pip.py && \
 #     rm get-pip.py && \
@@ -43,15 +43,13 @@ ENV htk_path=/HistomicsTK
 RUN mkdir -p $htk_path
 
 RUN pip install --no-cache-dir --upgrade pip setuptools && \
-    # Install bokeh to help debug dask \
-    pip install --no-cache-dir 'bokeh>=0.12.14,<3' && \
     # Install large_image memcached and sources extras \
     pip install --no-cache-dir 'large-image[all]' --find-links https://girder.github.io/large_image_wheels && \
     # Install girder-client \
     pip install --no-cache-dir girder-client && \
     # Install some other dependencies here to save time in the histomicstk \
     # install step \
-    pip install --no-cache-dir nimfa numpy scipy Pillow pandas scikit-image scikit-learn imageio 'shapely[vectorized]' opencv-python-headless sqlalchemy matplotlib 'dask[dataframe]' distributed && \
+    pip install --no-cache-dir nimfa numpy scipy Pillow pandas scikit-image scikit-learn imageio 'shapely[vectorized]' opencv-python-headless sqlalchemy matplotlib 'dask[array,distributed]' && \
     # clean up \
     rm -rf /root/.cache/pip/* && \
     # Make duplicate files not take extra space in the docker image \

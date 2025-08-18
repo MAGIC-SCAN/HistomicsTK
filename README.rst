@@ -1,14 +1,26 @@
-========================
-HistomicsTK |codecov-io|
-========================
+===========
+HistomicsTK
+===========
 
-.. |codecov-io| image:: https://codecov.io/github/DigitalSlideArchive/HistomicsTK/coverage.svg?branch=master
-    :target: https://codecov.io/github/DigitalSlideArchive/HistomicsTK?branch=master
-    :alt: codecov.io
+.. image:: https://raw.githubusercontent.com/DigitalSlideArchive/HistomicsTK/master/docs/histomicstk_mark.svg
+  :target: https://github.com/DigitalSlideArchive/HistomicsTK
+  :width: 100
+  :height: 100
+  :align: left
 
-.. |gitter| image:: https://badges.gitter.im/DigitalSlideArchive/HistomicsTK.svg
-   :target: https://gitter.im/DigitalSlideArchive/HistomicsTK?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge
-   :alt: Join the chat at https://gitter.im/DigitalSlideArchive/HistomicsTK
+.. image:: https://codecov.io/github/DigitalSlideArchive/HistomicsTK/coverage.svg?branch=master
+  :target: https://codecov.io/github/DigitalSlideArchive/HistomicsTK?branch=master
+  :alt: codecov.io
+
+.. image:: https://img.shields.io/badge/license-Apache%202-blue.svg
+  :target: https://raw.githubusercontent.com/girder/large_image/master/LICENSE
+  :alt: License
+
+.. image:: https://img.shields.io/badge/DOI-10.5281%2Fzenodo.14833780-blue.svg
+  :target: https://doi.org/10.5281/zenodo.14833780
+
+.. image:: https://img.shields.io/pypi/v/histomicstk.svg?logo=python&logoColor=white
+  :target: https://pypi.org/project/histomicstk/
 
 `HistomicsTK`_ is a Python package for the analysis of digital pathology images. It can function as a stand-alone library, or as a Digital Slide Archive plugin that allows users to invoke image analysis jobs through HistomicsUI. The functionality offered by HistomicsTK can be extended using `slicer cli web <https://github.com/girder/slicer_cli_web>`__ which allows developers to integrate their image analysis algorithms into DSA for dissemination through HistomicsUI.
 
@@ -95,7 +107,7 @@ See Also
 
 **Source repositories:** `Digital Slide Archive`_ | `HistomicsUI`_ | `large_image`_ | `slicer_cli_web`_
 
-**Discussion:** `GitHub Discussion`_ | `Discourse forum`_
+**Discussion:** `GitHub Discussion`_
 
 .. Links for everything above (not rendered):
 .. _HistomicsTK: https://digitalslidearchive.github.io/digital_slide_archive/
@@ -109,5 +121,3 @@ See Also
 .. _Kitware: http://www.kitware.com/
 .. _U24-CA194362-01: http://grantome.com/grant/NIH/U24-CA194362-01
 .. _GitHub Discussion: https://github.com/DigitalSlideArchive/digital_slide_archive/discussions
-.. _Discourse forum: https://discourse.girder.org/c/histomicstk
-.. _Gitter Chatroom: https://gitter.im/DigitalSlideArchive/HistomicsTK?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge
